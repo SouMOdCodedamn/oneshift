@@ -1,0 +1,19 @@
+@font-face{font-family:Geist;src:url(geist.woff2);font-weight:100 900}
+:root{color-scheme:light dark;--bg:#fff;--ink:#18211F;--soft:#5D6B69;--line:#E4E9E8;--focus:#008A7B;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#19201F;--ink:#EDF2F1;--soft:#9FADAA;--line:#2B3533;--focus:#2EA896;--on:#19201F}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;align-items:center;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(620px,100% - 48px);margin:0 auto;padding:48px 0 80px}
+h1{font-weight:500;font-size:clamp(48px,8vw,80px);line-height:1;letter-spacing:-.05em;margin:0 0 0 -3px;text-wrap:balance}
+p{margin:0}
+#plan{font-size:22px;line-height:1.4;letter-spacing:-.015em;margin:28px 0 44px;max-width:28em;text-wrap:pretty}
+#facts{color:var(--soft);margin-top:24px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 15px Geist,"Segoe UI",sans-serif;padding:12px 18px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);cursor:pointer;transition:opacity .3s}
+button.main{background:var(--ink);border-color:var(--ink);color:var(--on)}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#wait{height:3px;border-radius:3px;background:var(--line);margin-top:28px;overflow:hidden}
+#wait i{display:block;height:100%;width:0;background:var(--focus);transition:width 1s linear}
+#wait.done{visibility:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

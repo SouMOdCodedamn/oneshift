@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "OneShift",
+  "version": "1.1",
+  "description": "Tells OneShift on this laptop which site is in front, and asks why before you open the one you're cutting down.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzhY1F3vWB6+4fxdjZHUOsPqvplDt0fu6Jr+LmieRzqM+oTXNuJf0txNTYwRdgl+ElkDW4VMTbyIsXLswx0h95rPoC/i72EEecvAr0EbLAlVf0FAZPk/2Nuf1yvyyUuHZJRk/7pS2kOhftoCaMT/0Dhe3rYvz6MDkh7/ELW5aeWOFlWPZbSAUVGOXkwlIoh3Q7/aQKD/BhItk/uGNzIstUAe2F5DYC8+9l2tGUkB0yAeHKdJZTLMBDITXVXSgDqyCStkL0+i/gSmqBlQEP0jM4ivVK2H0l8s5vL1hY54waRl2lT7TLGxW64J7AkJdsKkVP2Prs6qXovMFQR3g+GGbYQIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "tabs",
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47821/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open OneShift"
+  }
+}
