@@ -1,12 +1,23 @@
 # OneShift
 
-Counts your laptop time (software, websites, cloud apps), then helps you change one habit at a time.
-No account, no server, no database. Everything stays on your laptop.
+See where your laptop time goes, then change one habit at a time.
+
+**[Try the live demo](https://soumodcodedamn.github.io/oneshift/)** (sample data, nothing to install)
+
+![The Today screen: one number, a focus and leisure split, and one habit](docs/today.png)
+
+A dashboard alone rarely changes a habit. OneShift counts your software, websites and cloud apps, helps you pick **one** habit, and asks "why?" at the moment you open it. Weekly, monthly and 3-month reports show whether it worked.
+
+- **Private by design.** No account, no server, no database. Everything stays on your laptop, and only names and durations are saved.
+- **Fair comparisons.** An unfinished week is never compared with a full one.
+- **No dependencies.** Python's standard library, plain JavaScript, and a small Chrome extension.
+
+![The 3-month report: a plain sentence, a chart, and three numbers](docs/report.png)
 
 ## Start it (Windows, about 5 minutes)
 
 1. Install Python 3.9 or newer from https://www.python.org/downloads/. If the installer shows **Add python.exe to PATH**, tick it. Skip this step if you already have it.
-2. Unzip this folder somewhere permanent, like `Documents\OneShift`. Don't run it from inside the zip.
+2. On this page, click **Code**, then **Download ZIP**. Unzip it somewhere permanent, like `Documents\OneShift`.
 3. Double-click **OneShift.bat**. The dashboard opens at http://127.0.0.1:47821
 4. Connect Chrome: open `chrome://extensions`, turn on **Developer mode** (top right), click **Load unpacked** and choose the `extension` folder.
    Edge and Brave work the same way.
@@ -53,6 +64,18 @@ The files are in `OneShift Data` in your user folder. To back up, copy that fold
 Chrome warns that the extension can "read your browsing history". It needs that permission to see which site is in front.
 It sends the site name only to 127.0.0.1, which is your own laptop. The code is in `extension/background.js`, about 60 lines.
 
+## Security
+
+The dashboard is a small web server on your own laptop, so it's built to refuse everyone else:
+
+- It listens on `127.0.0.1` only, so other devices on your network can't reach it.
+- It checks the `Host` header, which stops a website from reaching it through DNS rebinding.
+- It checks the `Origin` of every change, so a page you visit can't send it commands. Only the dashboard and this one extension can.
+- CSV exports can't run formulas in Excel.
+- Names are added to the page as text, never as HTML, and a Content Security Policy is set.
+
+The first four are covered by `tests/test_oneshift.py`.
+
 ## Limits
 
 - It only counts while it's running, and it can't see time from before you installed it.
@@ -73,5 +96,8 @@ It sends the site name only to 127.0.0.1, which is your own laptop. The code is 
 | `core/catalog.py` | Known sites and software, and their starting category |
 | `extension/` | Chrome extension and the pause page |
 | `web/` | The dashboard |
+| `tools/build_demo.py` | Builds `docs/`, the live demo |
 
-Run the tests: `python -m unittest discover tests`
+Run the tests: `python -m unittest discover tests`. GitHub also runs them on Windows after every push.
+
+The font is [Geist](https://github.com/vercel/geist-font), under the SIL Open Font License.

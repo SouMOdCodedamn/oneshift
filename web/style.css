@@ -123,7 +123,10 @@ input[type=radio]{accent-color:var(--focus);width:16px;height:16px;margin:0}
 dialog{border:1px solid var(--line);border-radius:14px;padding:26px;max-width:400px;background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgb(10 18 16/.35)}
 
-@media (max-width:760px){body{display:block}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px}nav{display:flex;margin:0}nav a{padding:6px 9px}#status{display:none}main{margin:0 8px 8px;padding:32px 20px 56px}.facts{grid-template-columns:1fr 1fr}}
+.get{margin-top:12px;padding:0 10px;font-size:13px;color:var(--ink);text-underline-offset:3px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--surface);padding:11px 16px;border-radius:10px;font-size:14px}
+.demo .menu a.btn{display:none}
+@media (max-width:760px){.get{margin:0 0 0 auto}body{display:block}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px}nav{display:flex;margin:0}nav a{padding:6px 9px}#status{display:none}main{margin:0 8px 8px;padding:32px 20px 56px}.facts{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 body.paper .page{max-width:none;width:660px}
 .paperonly{display:none}

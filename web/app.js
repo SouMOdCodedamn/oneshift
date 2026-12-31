@@ -232,7 +232,7 @@ async function settings() {
     set("Chrome extension", s.extension ? "Connected. Websites are counted by name." : "Not connected. Open Chrome, or load the extension folder at chrome://extensions.", null),
     set("Your data", ["Names of apps and sites, and time per hour. Never page addresses, titles or typing. Saved only here: ", h("code", {}, s.folder)],
       h("button", { onclick: async () => { if (await sure("Delete every day, habit and setting? This can't be undone.", "Delete everything")) { await api("/api/wipe", { sure: "delete" }); location.hash = "#today"; route(); } } }, "Delete")),
-    set("Close OneShift", "Counting stops until you open it again.", h("button", { onclick: async () => { await api("/api/quit", { ok: 1 }); closed("OneShift is closed", "Open OneShift.bat to start again."); } }, "Close"))];
+    !document.documentElement.classList.contains("demo") && set("Close OneShift", "Counting stops until you open it again.", h("button", { onclick: async () => { await api("/api/quit", { ok: 1 }); closed("OneShift is closed", "Open OneShift.bat to start again."); } }, "Close"))];
 }
 
 // ---------- routing ----------
